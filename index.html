@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment</title>
+  </head>
+  <body>
+    <script>
+      function matchWinner(teamAGoals, teamBGoals) {
+        if (
+          typeof teamAGoals !== "number" ||
+          typeof teamBGoals !== "number" ||
+          isNaN(teamAGoals) ||
+          isNaN(teamBGoals)
+        ) {
+          return "Invalid";
+        }
+
+        if(teamAGoals> teamBGoals){
+            return "Team A Win";
+        }
+        else if(teamAGoals< teamBGoals){
+            return "Team B Win";
+        }
+        else{
+            return "Draw";
+        }
+      }
+
+
+function isElevatorSafe(weights) {
+   
+    if (!Array.isArray(weights)) {
+        return "Invalid";
+    }
+
+    let totalWeight = 0;
+
+   
+    for (let i = 0; i < weights.length; i++) {
+        let newWeight = weights[i];
+        totalWeight += newWeight;
+    }
+
+    return totalWeight <= 400;
+}
+      console.log(matchWinner());
+      console.log(isElevatorSafe([502,40,50]));
+
+      
+
+      function calculateAiCost(tokensUsed) {
+   
+    if (typeof tokensUsed !== 'number' || isNaN(tokensUsed) || tokensUsed < 0) {
+        return "Invalid";
+    }
+
+    if (tokensUsed <= 500) {
+        return 0;
+    }
+    
+    let extraTokens = tokensUsed - 500;
+
+    let extraUnits = Math.floor(extraTokens / 100);
+    let totalCost = extraUnits * 5;
+
+    return totalCost;
+}
+
+
+console.log(calculateAiCost(400));
+    </script>
+
+
+  </body>
+</html>
