@@ -1,0 +1,132 @@
+//Problem-01: Student Introduction Generator
+function studentIntroduction(student) {
+    if (typeof student !== "object" || student === null) {
+        return "Invalid";
+    }
+
+    if (!student.name || !student.age || !student.course) {
+        return "Invalid";
+    }
+
+    return `My name is ${student.name}. I am ${student.age} years old. I am learning ${student.course}.`;
+}
+
+
+//Problem-02: Active User Filter
+function filterActiveUsers(users) {
+    if (!Array.isArray(users)) {
+        return "Invalid";
+    }
+
+    if (users.length === 0) {
+        return "Invalid";
+    }
+
+    for (let user of users) {
+        if (!user.isActive && user.isActive !== false) {
+            return "Invalid";
+        }
+    }
+
+    let activeUsers = users.filter(function(user) {
+        return user.isActive === true;
+    });
+
+    return activeUsers;
+}
+
+
+//Problem-03: Trending Hashtag Counter
+function countHashtags(caption) {
+    if (typeof caption !== "string") {
+        return "Invalid";
+    }
+
+    let words = caption.split(" ");
+
+    let hashtagCount = 0;
+    let longestTag = "";
+
+    for (let word of words) {
+        if (word.startsWith("#")) {
+            hashtagCount++;
+
+            let tag = word.slice(1);
+
+            if (tag.length > longestTag.length) {
+                longestTag = tag;
+            }
+        }
+    }
+
+    return {
+        hashtagCount: hashtagCount,
+        longestTag: longestTag
+    };
+}
+
+
+
+//Problem-04: Bonus Score Calculator
+function bonusScore(scores) {
+    if (!Array.isArray(scores)) {
+        return "Invalid";
+    }
+
+    if (scores.length === 0) {
+        return "Invalid";
+    }
+
+    for (let score of scores) {
+        if (typeof score !== "number") {
+            return "Invalid";
+        }
+    }
+
+    let newScores = scores.map(function(score) {
+        return score + 10;
+    });
+
+    let total = newScores.reduce(function(sum, score) {
+        return sum + score;
+    }, 0);
+
+    return total;
+}
+
+
+//Problem-05: Debugging Challenge - AI Leaderboard Generator
+function generateLeaderboard(students) {
+    if (!Array.isArray(students)) {
+        return "Invalid";
+    }
+
+    if (students.length === 0) {
+        return "Invalid";
+    }
+
+    for (let student of students) {
+        if (typeof student !== "object" || student === null) {
+            return "Invalid";
+        }
+
+        if (!student.name || student.score === undefined) {
+            return "Invalid";
+        }
+
+        if (typeof student.score !== "number") {
+            return "Invalid";
+        }
+    }
+
+    let qualified = students.filter(function(student) {
+        return student.score >= 70;
+    });
+
+    let names = qualified.map(function(student) {
+        return student.name.toUpperCase();
+    });
+
+    return names.slice(0, 3);
+}
+
